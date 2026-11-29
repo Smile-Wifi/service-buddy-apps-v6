@@ -1,0 +1,60 @@
+-- Service Buddy AI: 50 categories seed
+-- Run in Supabase SQL Editor on your existing project. Safe to run twice.
+-- Uses name as the unique key, so your existing 15 will NOT duplicate.
+
+insert into public.categories (name, icon, color, sort) values
+  ('Carpenter', '🪚', '#F59E0B', 1),
+  ('Plumber', '🔧', '#0EA5E9', 2),
+  ('Electrician', '⚡', '#FACC15', 3),
+  ('Barber', '💈', '#6366F1', 4),
+  ('Massage Therapist', '💆', '#EC4899', 5),
+  ('House Cleaning', '🧹', '#10B981', 6),
+  ('Aircon Technician', '❄️', '#06B6D4', 7),
+  ('Painter', '🎨', '#F97316', 8),
+  ('Appliance Repair', '🔌', '#64748B', 9),
+  ('Gardening / Gardener', '🌿', '#22C55E', 10),
+  ('Nail Technician', '💅', '#F472B6', 11),
+  ('Makeup Artist', '💄', '#DB2777', 12),
+  ('Laundry Services', '👕', '#3B82F6', 13),
+  ('Motorcycle Mechanic', '🏍️', '#EF4444', 14),
+  ('Pest Control', '🐜', '#84CC16', 15),
+  ('Roofer', '🏠', '#B45309', 16),
+  ('Welder', '🔥', '#EA580C', 17),
+  ('Mason / Concrete Worker', '🧱', '#78716C', 18),
+  ('Tile Installer', '🧩', '#0D9488', 19),
+  ('Glass and Aluminum Installer', '🪟', '#0284C7', 20),
+  ('Locksmith', '🔑', '#A16207', 21),
+  ('Furniture Maker', '🪑', '#92400E', 22),
+  ('Handyman', '🧰', '#475569', 23),
+  ('CCTV Installer', '📹', '#1E293B', 24),
+  ('Solar Panel Installer', '☀️', '#EAB308', 25),
+  ('Hair Stylist', '💇', '#C026D3', 26),
+  ('Facial / Skin Care Therapist', '🧴', '#F9A8D4', 27),
+  ('Eyelash Technician', '👁️', '#BE185D', 28),
+  ('Eyebrow / Microblading Artist', '✍️', '#9D174D', 29),
+  ('Personal Trainer', '💪', '#DC2626', 30),
+  ('Yoga Instructor', '🧘', '#7C3AED', 31),
+  ('Home Caregiver', '❤️', '#E11D48', 32),
+  ('Private Tutor', '📚', '#2563EB', 33),
+  ('Music Teacher', '🎵', '#9333EA', 34),
+  ('Language Tutor', '🗣️', '#0891B2', 35),
+  ('Computer Technician', '💻', '#334155', 36),
+  ('Graphic Designer', '✏️', '#7C3AED', 37),
+  ('Video Editor', '🎬', '#BE123C', 38),
+  ('Photographer', '📸', '#0F766E', 39),
+  ('Virtual Assistant', '🧑‍💻', '#4F46E5', 40),
+  ('Private Driver', '🚗', '#059669', 41),
+  ('Delivery / Errand Service', '🛵', '#D97706', 42),
+  ('Pet Groomer', '🐶', '#F59E0B', 43),
+  ('Pet Sitter', '🐾', '#FB923C', 44),
+  ('Dog Trainer', '🦮', '#16A34A', 45),
+  ('Event Planner', '🎉', '#E879F9', 46),
+  ('Caterer', '🍽️', '#EA580C', 47),
+  ('Home Baker', '🧁', '#F472B6', 48),
+  ('Tailor / Dressmaker', '🧵', '#8B5CF6', 49),
+  ('Shoe and Bag Repair', '👞', '#78350F', 50)
+on conflict (name) do update set icon = excluded.icon, color = excluded.color, sort = excluded.sort;
+
+-- Verify:
+-- select sort, name, icon from public.categories order by sort;
+-- Expected: 50 rows

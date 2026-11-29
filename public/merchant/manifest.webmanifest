@@ -1,0 +1,3 @@
+{ "name": "Service Buddy AI Merchant", "short_name": "SB Merchant", "start_url": "/merchant/", "scope": "/merchant/", "display": "standalone",
+  "background_color": "#0b1654", "theme_color": "#0b1654",
+  "icons": [ { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" } ] }

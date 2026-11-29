@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1654">
+<title>Service Buddy AI – Merchant</title>
+<link rel="manifest" href="/merchant/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/merchant/styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="ib" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" style="width:26px;height:26px"><path d="M5 9h22M5 16h22M5 23h22"/></svg>
+    </button>
+    <svg class="logo" viewBox="0 0 64 64" fill="#fff" aria-hidden="true">
+      <path d="M20 4l3.5 9.5L33 17l-9.5 3.5L20 30l-3.5-9.5L7 17l9.5-3.5zM44 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM8 36l2 4.5 4.5 2-4.5 2L8 49l-2-4.5L1.5 42.5 6 40.5z"/>
+      <circle cx="26" cy="38" r="2.6"/><circle cx="40" cy="38" r="2.6"/>
+      <path d="M26 44q7 6 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14 40q2 22 28 20 14-2 18-18-6 16-22 16-20 0-24-18z"/>
+    </svg>
+    <div class="title"><b>Service<br>Buddy AI</b><small>Philippines</small></div>
+    <button class="ib" id="sbtn" aria-label="Search">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l8 8"/></svg>
+    </button>
+    <button class="ib" id="bell" aria-label="Notifications">
+      <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a2 2 0 0 1 2 2v1.2c4 1 6.5 4.5 6.5 8.8V20l3 4.5H4.5L7.5 20v-5c0-4.3 2.5-7.8 6.5-8.8V5a2 2 0 0 1 2-2zM12.5 26h7a3.5 3.5 0 0 1-7 0z"/></svg>
+      <i class="dot" id="dot"></i>
+    </button>
+  </header>
+
+  <div id="v-home">
+    <section class="hero wc">
+      <button class="av pic" data-key="me" aria-label="Change profile photo">JD</button>
+      <div><small>Welcome back,</small><h2>Juan Dela Cruz!</h2></div>
+      <span class="mid">Merchant id : 004568</span>
+    </section>
+    <div class="sb" id="sb"><input id="q" type="search" placeholder="Search customer, service or city…" aria-label="Search bookings"></div>
+
+    <h3>Categories</h3>
+    <div class="cats" id="cats" aria-label="Service categories, swipe left or right"></div>
+    <div class="cd" id="cdots"></div>
+
+    <div class="sec"><h3>🕒 Recent Bookings</h3><button id="all">See all →</button></div>
+    <div class="list" id="list" style="margin-top:-4px"></div>
+  </div>
+
+  <div id="v-bk" hidden>
+    <div class="vh"><h2>Bookings</h2><p>Manage your customer requests</p></div>
+    <div class="bsr"><input id="bq" type="search" placeholder="Search customer or service" aria-label="Search bookings by customer or service" autocomplete="off"></div>
+    <div class="chips" id="bchips"></div>
+    <div class="list" id="blist" style="margin-top:0"></div>
+  </div>
+
+  <div id="v-sv" hidden>
+    <div class="vh"><h2>My Services</h2><p>Services you offer to customers</p></div>
+    <div class="list" id="slist" style="margin-top:14px;padding-bottom:0"></div>
+    <div style="padding:0 14px"><button class="cta" id="addbtn" style="width:100%;margin:14px 0" aria-expanded="false" aria-controls="addp">+ Add a service</button></div>
+    <div class="addp" id="addp" hidden>
+      <div class="chips" id="sugg"></div>
+      <label>Service name<input id="sn" maxlength="30" placeholder="e.g. Welder"></label>
+      <label>Rate per hour (₱)<input id="sr" type="number" min="1" inputmode="numeric" placeholder="350"></label>
+      <button class="cta" id="ssave">Save service</button>
+    </div>
+  </div>
+
+  <div id="v-in" hidden>
+    <div class="vh"><h2>Inbox</h2><p id="inc"></p></div>
+    <div class="list" id="ilist" style="margin-top:14px"></div>
+  </div>
+
+  <div id="v-th" hidden>
+    <div class="vh th">
+      <button id="back" aria-label="Back to inbox">←</button>
+      <div><h2 id="thn"></h2><p id="thp">Customer</p></div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="qr" style="padding-top:0"></div>
+    <div class="cmp"><input id="mi" placeholder="Type a message…" aria-label="Message"><button id="send" aria-label="Send message">➤</button></div>
+  </div>
+
+  <div id="v-pf" hidden>
+    <div class="vh">
+      <h2>Juan Dela Cruz</h2>
+      <p>Merchant id : 004568</p>
+      <button class="st" id="on" aria-pressed="true">● Online</button>
+    </div>
+    <div style="padding:14px 14px 20px">
+      <div class="ms" style="margin-top:0">
+        <div><b>12</b><small>Bookings this month</small><i>↑ +20%</i></div>
+        <div><b>48</b><small>New customers</small><i>↑ +15%</i></div>
+        <div><b>4.8</b><small>Average rating</small><i class="gs">★★★★★</i></div>
+      </div>
+      <div class="plan">
+        <div><small>👑 <span id="hpn">Premium</span> Plan</small><b id="hpp">₱399/month</b></div>
+        <button class="cta" data-v="sb">Manage Plan</button>
+      </div>
+      <button class="up" style="margin-top:14px" data-toast="You have been logged out (demo)">Log out</button>
+    </div>
+  </div>
+
+  <div id="v-mk" hidden>
+    <div class="vh"><h2>AI Marketing</h2><p>Premium • captions, posters &amp; videos</p></div>
+    <div class="addp" id="mklock" hidden style="margin:14px">
+      <b>🔒 Premium feature</b>
+      <span style="color:var(--mute);font-weight:500">AI videos, posters and captions are included with the Premium plan (₱399/month).</span>
+      <button class="cta" data-pl="Premium">Upgrade to Premium</button>
+    </div>
+    <div style="padding:14px" id="mkbody">
+      <div class="ms" style="margin-top:0;grid-template-columns:1fr 1fr">
+        <div><b id="qv">4</b><small>Videos left this month</small></div>
+        <div><b id="qp">10</b><small>Posters left this month</small></div>
+      </div>
+      <div class="addp" style="margin:14px 0 0">
+        <label>Service to promote<select id="mks"></select></label>
+        <div class="chips" id="mkt"></div>
+        <button class="cta" id="mkg">Generate caption &amp; hashtags</button>
+        <textarea id="mkc" rows="5" hidden aria-label="Generated caption"></textarea>
+        <button class="chip" id="mkcp" hidden>Copy caption</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <button class="up" id="mkpb">Create poster</button>
+          <button class="up" id="mkvb">Create video</button>
+        </div>
+        <div class="pst" id="mkp" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-rv" hidden>
+    <div class="vh"><h2>Ratings &amp; Reviews</h2><p>What customers say about you</p></div>
+    <div style="padding:14px">
+      <div class="pro" style="display:block">
+        <div style="display:flex;gap:18px;align-items:center">
+          <div style="text-align:center">
+            <div style="font-size:44px;font-weight:800;line-height:1">4.8</div>
+            <div class="stars" style="color:#f6a81a">★★★★★</div>
+            <small style="color:var(--mute)">128 reviews</small>
+          </div>
+          <div style="flex:1">
+            <div class="bar"><span>5★</span><i style="--w:78%"></i><span>78%</span></div>
+            <div class="bar"><span>4★</span><i style="--w:15%"></i><span>15%</span></div>
+            <div class="bar"><span>3★</span><i style="--w:5%"></i><span>5%</span></div>
+            <div class="bar"><span>2★</span><i style="--w:1%"></i><span>1%</span></div>
+            <div class="bar"><span>1★</span><i style="--w:1%"></i><span>1%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="list" id="rvl" style="padding:14px 0 0"></div>
+    </div>
+  </div>
+
+  <div id="v-sb" hidden>
+    <div class="vh"><h2>Subscription</h2><p>Manage your plan</p></div>
+    <div style="padding:14px 14px 20px;display:grid;gap:14px">
+      <div class="plan">
+        <div>
+          <small>👑 <span id="sbn">Premium</span> Plan • <span id="sbs">Active</span></small>
+          <b id="sbp">₱399/month</b>
+          <small id="sbr" style="font-weight:500">Renews Dec 28, 2026</small>
+        </div>
+        <button class="cta" data-toast="Billing details opened">Billing</button>
+      </div>
+      <div class="addp" style="margin:0">
+        <b id="sbbt">Your Premium benefits</b>
+        <ul class="ml" id="sbb" style="margin:0">
+          <li>AI Promotional Videos <small>(4 per month)</small></li>
+          <li>Marketing Posters <small>(10 per month)</small></li>
+          <li>AI Captions &amp; Hashtags</li>
+          <li>Advanced AI customer chat</li>
+          <li>Automated customer follow-ups</li>
+        </ul>
+      </div>
+      <div class="addp" style="margin:0">
+        <b>Compare plans</b>
+        <div class="pt">
+          <table>
+            <thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="pm">Premium</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Monthly subscription</th><td>₱199</td><td>₱399</td></tr>
+              <tr><th scope="row">Customer matching</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr>
+              <tr><th scope="row">Booking management</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr>
+              <tr><th scope="row">AI customer chat</th><td>Basic</td><td>Advanced</td></tr>
+              <tr><th scope="row">AI promotional videos</th><td><span aria-label="Not included">—</span></td><td>4 per month</td></tr>
+              <tr><th scope="row">Promotional posters</th><td><span aria-label="Not included">—</span></td><td>10 per month</td></tr>
+              <tr><th scope="row">AI marketing captions</th><td><span aria-label="Not included">—</span></td><td>Included</td></tr>
+              <tr><th scope="row">Customer follow-ups</th><td>Basic</td><td>Automated</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Your plan</th><td id="plb"></td><td id="plp"></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <button class="up" id="sbc">Cancel subscription</button>
+      <button class="chip" data-ca="Billing" style="justify-self:center">Need billing help? Contact admin</button>
+    </div>
+  </div>
+
+  <div id="v-ca" hidden>
+    <div class="vh th">
+      <button id="caback" aria-label="Back">←</button>
+      <div><h2>Contact Admin</h2><p>We usually reply within 24 hours</p></div>
+    </div>
+    <div class="addp" style="margin-top:14px">
+      <b>What do you need help with?</b>
+      <div class="chips" id="ctp"></div>
+      <label>Your message<textarea id="cam" rows="6" maxlength="500" placeholder="Describe your concern…"></textarea></label>
+      <small id="cac" style="color:var(--mute);text-align:right">0/500</small>
+      <button class="cta" id="cas">Send to admin</button>
+      <small style="color:var(--mute)">Your merchant ID (004568) and current plan are shared with the admin.</small>
+    </div>
+  </div>
+
+  <div id="v-st" hidden>
+    <div class="vh"><h2>Settings</h2><p>Preferences &amp; account</p></div>
+    <div class="list" id="stl" style="margin-top:14px;padding-bottom:0"></div>
+    <div class="addp" style="margin-top:14px">
+      <label>Language<select id="lg"><option>English</option><option>Filipino</option><option>Cebuano</option></select></label>
+      <label>Service area<input id="sa" maxlength="40" placeholder="e.g. Quezon City"></label>
+      <button class="cta" id="ssv">Save settings</button>
+    </div>
+    <div style="padding:0 14px 20px">
+      <button class="up" data-ca="" style="margin-bottom:10px;background:var(--or)">💬 Contact Admin</button>
+      <button class="up" data-toast="You have been logged out (demo)">Log out</button>
+    </div>
+  </div>
+
+  <nav aria-label="Main">
+    <div class="tabs" id="tabs"></div>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <button class="dx" id="dx" aria-label="Close menu">✕</button>
+  <div class="db">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 30 32 8l26 22M14 26v28h36V26"/><path d="M22 40l8 6 10-8"/>
+    </svg>
+    <h1>Service<br>Buddy AI</h1>
+    <p>Find. Book. Grow.</p>
+  </div>
+  <div id="dnav" role="navigation" aria-label="Menu"></div>
+  <div class="dup" id="dupc">
+    <div style="font-size:28px">🚀</div>
+    <h4>Upgrade to Premium</h4>
+    <p>Get AI Videos, Posters &amp; More!</p>
+    <button class="gold" id="dgo">Go Premium</button>
+  </div>
+  <p style="margin:auto 0 0;padding-top:16px;font-size:12px;opacity:.7;text-align:center">Powered by AI • Serving Metro Manila • Cebu • Davao</p>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="pscrim" id="pscrim"></div>
+<div class="psheet" id="psheet" role="dialog" aria-label="Change photo" aria-hidden="true">
+  <div class="phandle"></div>
+  <h3 id="psht">Change photo</h3>
+  <div class="prow">
+    <button class="popt" id="pupload"><span>📷</span> Upload from gallery</button>
+    <button class="popt" id="purlbtn"><span>🔗</span> Use image URL</button>
+    <button class="popt danger" id="premove" hidden><span>🗑</span> Remove photo</button>
+  </div>
+  <div class="purl" id="purlbox">
+    <input id="purl" type="url" placeholder="https://thumbs.dreamstime.com/b/happy-smiling-young-woman-face-portrait-people-female-business-concept-65610810.jpg" inputmode="url" autocomplete="off">
+    <button class="cta" id="purlgo">Apply URL</button>
+  </div>
+</div>
+
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/merchant/app.js"></script>
+</body>
+</html>
