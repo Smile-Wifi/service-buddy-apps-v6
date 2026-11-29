@@ -407,7 +407,9 @@ function drawer(open) {
   d.classList.toggle("open", open);
   s?.classList.toggle("open", open);
   $("#hb")?.setAttribute("aria-expanded", open);
-  d.setAttribute("aria-hidden", !open);
+  // FIX: aria-hidden on drawer while a child button has focus = browser blocks it.
+  // inert both hides from AT and prevents focus, with no warning.
+  if (open) d.removeAttribute("inert"); else { if (document.activeElement && d.contains(document.activeElement)) document.activeElement.blur(); d.setAttribute("inert", ""); }
 }
 
 // ---------- Profile ----------
@@ -545,6 +547,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // See all bookings
   $("#all")?.addEventListener("click", () => go("bk"));
 
+  // Add service - toggle the form. THIS WAS MISSING: #addbtn had no listener,
+  // so #addp stayed hidden and Save could never be reached.
+  $("#addbtn")?.addEventListener("click", () => {
+    const p = $("#addp");
+    if (!p) return;
+    const willOpen = p.hidden;
+    p.hidden = !willOpen;
+    $("#addbtn")?.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) {
+      // Fill category dropdown from loaded categories
+      const sc = $("#sc");
+      if (sc && categories.length) {
+        sc.innerHTML = '<option value="">Select category (optional)</option>' +
+          categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+      }
+      // Fill suggestion chips
+      const sugg = $("#sugg");
+      if (sugg && categories.length) {
+        sugg.innerHTML = categories.slice(0, 8).map(c =>
+          `<button type="button" data-sugg="${esc(c.name)}">${esc(c.name)}</button>`).join("");
+        sugg.querySelectorAll("[data-sugg]").forEach(b => {
+          b.onclick = () => { const sn = $("#sn"); if (sn) sn.value = b.dataset.sugg; sn?.focus(); };
+        });
+      }
+      $("#sn")?.focus();
+      p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
   // Add service
   $("#ssave")?.addEventListener("click", async () => {
     const name = ($("#sn")?.value || "").trim();
@@ -561,6 +592,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if ($("#sn")) $("#sn").value = "";
     if ($("#sr")) $("#sr").value = "";
     toast("Service saved");
+    const p2 = $("#addp"); if (p2) p2.hidden = true;
+    $("#addbtn")?.setAttribute("aria-expanded", "false");
     loadServices();
   });
 
