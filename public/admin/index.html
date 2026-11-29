@@ -1,31 +1,71 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1654">
-<title>Service Buddy AI – Admin</title><link rel="icon" href="/icon.svg">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1654">
+<title>Service Buddy AI – Admin</title>
+<link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="/merchant/styles.css">
-<style>main{max-width:860px}img.proof{max-width:100%;max-height:420px;border-radius:12px;margin-top:10px;border:1px solid var(--line)}.pill.pending{color:#9a6700;border-color:#9a6700}</style>
-</head><body>
-<section id="login" class="auth hide"><h1>Admin</h1><p class="mute">Service Buddy AI</p>
-  <label for="em">Email</label><input id="em" type="email" autocomplete="email">
-  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
-  <button id="signin" class="gold" style="margin-top:16px;width:100%">Log in</button><p id="lmsg" class="msg" role="status"></p></section>
+<link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+<section id="login" class="auth hide">
+  <h1>Admin</h1>
+  <p class="mute">Service Buddy AI</p>
+  <label for="em">Email</label>
+  <input id="em" type="email" autocomplete="email">
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <button id="signin" class="gold" style="margin-top:16px;width:100%">Log in</button>
+  <p id="lmsg" class="msg" role="status"></p>
+</section>
+
 <div id="panel" class="hide">
-<header class="top"><small>Admin</small><h1>Service Buddy AI</h1></header>
-<main>
-  <section data-tab="payments"><h2>Waiting for review</h2><div id="pend"></div><h2>Reviewed</h2><div id="done"></div></section>
-  <section data-tab="merchants" class="hide"><h2>Merchants</h2><div id="mlist"></div></section>
-  <section data-tab="messages" class="hide"><h2>Messages from merchants</h2><div id="msgs"></div></section>
-  <section data-tab="settings" class="hide"><h2>GCash payment details</h2><div class="card">
-    <p class="mute">Merchants see these when they pay for a package.</p>
-    <label for="gn">GCash account name</label><input id="gn" maxlength="80"><label for="gp">GCash number</label><input id="gp" inputmode="tel" maxlength="20">
-    <button id="gsave" class="gold" style="margin-top:14px">Save details</button><p id="gmsg" class="msg" role="status"></p></div>
-    <button id="logout" class="ghost" style="width:100%">Log out</button></section>
-</main>
-<nav class="tabs"><button data-go="payments" aria-current="true">Payments</button><button data-go="merchants">Merchants</button><button data-go="messages">Messages</button><button data-go="settings">Settings</button></nav>
+  <header class="top">
+    <small>Admin</small>
+    <h1>Service Buddy AI</h1>
+  </header>
+  <main>
+    <section data-tab="payments">
+      <h2>Waiting for review</h2>
+      <div id="pend"></div>
+      <h2>Reviewed</h2>
+      <div id="done"></div>
+    </section>
+    <section data-tab="merchants" class="hide">
+      <h2>Merchants</h2>
+      <div id="mlist"></div>
+    </section>
+    <section data-tab="messages" class="hide">
+      <h2>Messages from merchants</h2>
+      <div id="msgs"></div>
+    </section>
+    <section data-tab="settings" class="hide">
+      <h2>GCash payment details</h2>
+      <div class="card">
+        <p class="mute">Merchants see these when they pay for a package.</p>
+        <label for="gn">GCash account name</label>
+        <input id="gn" maxlength="80">
+        <label for="gp">GCash number</label>
+        <input id="gp" inputmode="tel" maxlength="20">
+        <button id="gsave" class="gold" style="margin-top:14px">Save details</button>
+        <p id="gmsg" class="msg" role="status"></p>
+      </div>
+      <button id="logout" class="ghost" style="width:100%;margin-top:16px">Log out</button>
+    </section>
+  </main>
+  <nav class="tabs">
+    <button data-go="payments" aria-current="true">Payments</button>
+    <button data-go="merchants">Merchants</button>
+    <button data-go="messages">Messages</button>
+    <button data-go="settings">Settings</button>
+  </nav>
 </div>
+
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/admin/admin.js"></script>
-</body></html>
+</body>
+</html>
