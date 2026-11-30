@@ -136,3 +136,7 @@ body.locked{overflow:hidden}
 .btn-no{border:1.5px solid #d6d9e6;background:#fff;color:var(--navy)}
 .btns .btn{flex:1}
 .prof{display:flex;align-items:center;gap:14px}
+
+/* ad video sound button */
+.ad-sound{position:absolute;right:10px;bottom:10px;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.ad-sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

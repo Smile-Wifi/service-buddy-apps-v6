@@ -1,4 +1,4 @@
-const CACHE = "sb-v5";
+const CACHE = "sb-v6";
 const SHELL = ["/", "/customer.css", "/customer.js", "/ui.js", "/icon.svg"];
 
 self.addEventListener("install", e => {

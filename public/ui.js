@@ -61,7 +61,9 @@
     settings: c(12, 12, 3) + "M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",
     close: "M5 5l14 14M19 5L5 19",
     chat: "M4 4h16v12H9l-5 4z",
-    clock: c(12, 12, 9) + "M12 7v5l3 2"
+    clock: c(12, 12, 9) + "M12 7v5l3 2",
+    vol: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11",
+    mute: "M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"
   };
   // category name keyword -> icon (first match wins). Unknown names fall back to the DB emoji.
   var MAP = [
@@ -163,3 +165,37 @@
     paint();
   });
 })();
+
+/* Ad video sound: starts muted (browser autoplay rule), turns sound ON at the user's first tap,
+   has a speaker button, remembers "muted", and pauses whenever the video is off-screen / tab hidden. */
+document.addEventListener("DOMContentLoaded", function () {
+  var v = document.getElementById("adVideo"), b = document.getElementById("adSound");
+  if (!v || !b) return;
+  var KEY = "sb_ad_sound", userMuted = false, unlocked = false;
+  try { userMuted = localStorage.getItem(KEY) === "off"; } catch (e) {}
+  var icon = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + I[k] + '"/></svg>'; };
+  function paint() {
+    b.innerHTML = icon(v.muted ? "mute" : "vol");
+    b.setAttribute("aria-pressed", !v.muted);
+    b.setAttribute("aria-label", v.muted ? "Turn ad sound on" : "Turn ad sound off");
+  }
+  function unmute() { v.muted = false; v.volume = 1; var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; paint(); }); paint(); }
+  v.muted = true; paint();
+  b.addEventListener("click", function (e) {
+    e.stopPropagation(); unlocked = true;
+    if (v.muted) { userMuted = false; unmute(); } else { userMuted = true; v.muted = true; paint(); }
+    try { localStorage.setItem(KEY, userMuted ? "off" : "on"); } catch (err) {}
+  });
+  // first tap/touch anywhere = permission to play sound
+  document.addEventListener("pointerdown", function (e) {
+    if (unlocked || b.contains(e.target)) return;
+    unlocked = true;
+    if (!userMuted) unmute();
+  }, { capture: true, passive: true });
+  // only play while visible (Home tab on screen); never let ad audio run in the background
+  function sync() { if (!document.hidden && vis) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+  var vis = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(v);
+  document.addEventListener("visibilitychange", sync);
+  v.addEventListener("loadeddata", paint);
+});
