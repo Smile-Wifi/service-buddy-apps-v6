@@ -1,5 +1,5 @@
 ﻿:root{--bg:#F8FAFC;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--primary:#0D9488;--primary-2:#0F766E;--accent:#F59E0B;--border:#E2E8F0;--hero:linear-gradient(135deg,#0D9488,#14B8A6)}
-[data-theme="dark"]{--bg:#0B0F14;--card:#151B24;--text:#F8FAFC;--muted:#94A3B8;--primary:#FACC15;--primary-2:#EAB308;--accent:#FACC15;--border:#1F2937;--hero:linear-gradient(135deg,#111827,#000000)}
+[data-theme="dark"]{--bg:#0A0A0A;--card:#1A1A1A;--text:#FFFFFF;--muted:#A3A3A3;--primary:#FFD500;--primary-2:#EAB308;--accent:#FFD500;--border:#2A2A2A;--hero:linear-gradient(135deg,#1A1A1A,#0A0A0A)}
 [data-theme="warm"]{--bg:#FFF7ED;--card:#FFFFFF;--text:#431407;--muted:#9A6A5A;--primary:#F97316;--primary-2:#EA580C;--accent:#FB7185;--border:#FED7AA;--hero:linear-gradient(135deg,#F97316,#FB7185)}
 [data-theme="glass"]{--bg:linear-gradient(180deg,#4F46E5,#7C3AED,#06B6D4);--card:rgba(255,255,255,.14);--text:#FFFFFF;--muted:#DDD6FE;--primary:#FFFFFF;--primary-2:#E0E7FF;--accent:#22D3EE;--border:rgba(255,255,255,.25);--hero:linear-gradient(135deg,#6366F1,#A855F7)}
 body{background:var(--bg)!important;color:var(--text)!important}
@@ -22,3 +22,13 @@ body{background:var(--bg)!important;color:var(--text)!important}
 .sb-panel h3{margin:0 0 4px}.sb-panel .close{float:right;font-size:22px;border:0;background:none;color:var(--text);cursor:pointer}
 .sb-panel .nav-link{display:block;padding:12px;border-radius:12px;color:var(--text);text-decoration:none;border:1px solid var(--border);margin:6px 0}
 #themeSettings{display:none!important}
+
+/* dark-gold - match screenshot */
+[data-theme="dark"] body{background:#0A0A0A!important}
+[data-theme="dark"] .card,[data-theme="dark"] .service-card,[data-theme="dark"] .pro-card,[data-theme="dark"] .booking-card{background:#1A1A1A!important;border:1px solid #2A2A2A!important;border-radius:20px!important}
+[data-theme="dark"] input,[data-theme="dark"] .search{border:1px solid #FFD500!important;background:#1A1A1A!important;color:#fff!important;border-radius:16px!important}
+[data-theme="dark"] .btn-primary,[data-theme="dark"] .book-btn,[data-theme="dark"] .cta{background:#FFD500!important;color:#000!important;font-weight:700!important;border-radius:12px!important}
+[data-theme="dark"] .badge,[data-theme="dark"] .pill{background:#FFD500!important;color:#000!important}
+[data-theme="dark"] .sb-panel{background:#111!important}
+[data-theme="dark"] .sb-hamburger{background:#1A1A1A!important;color:#FFD500!important;border:1px solid #2A2A2A!important}
+[data-theme="dark"] .theme-opt.active{border-color:#FFD500!important}
