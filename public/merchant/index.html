@@ -11,24 +11,7 @@
 <link rel="stylesheet" href="/merchant/styles.css">
 <script src="/theme.js" defer></script><script src="/theme-early.js"></script></head>
 <body>
-<button class="sb-hamburger" aria-label="Menu">&#9776;</button>
-<div class="sb-overlay"></div>
-<aside class="sb-panel">
-<button class="close" aria-label="Close">&times;</button>
-<h2 style="margin:0">Service Buddy AI</h2><p class="muted" style="margin:4px 0 16px">Find. Book. Grow.</p>
-<a class="nav-link" href="/">🏠 Home</a>
-<a class="nav-link" href="/merchant/">💼 Merchant</a>
-<a class="nav-link" href="/admin/">🛠️ Admin</a>
-<hr style="border-color:var(--border);margin:16px 0">
-<h3>🎨 Theme Settings</h3><p class="muted" style="margin:0 0 12px">Current: <b id="currentThemeLabel">teal</b></p>
-<div class="theme-grid">
-<button class="theme-opt" data-theme="teal"><div class="theme-swatch" style="background:linear-gradient(135deg,#0D9488,#14B8A6)"></div><b>1. Clean Teal</b><br><small>Trusted &amp; Minimal</small></button>
-<button class="theme-opt" data-theme="dark"><div class="theme-swatch" style="background:linear-gradient(135deg,#111827,#000)"></div><b>2. Dark Premium</b><br><small>Bold &amp; Modern</small></button>
-<button class="theme-opt" data-theme="warm"><div class="theme-swatch" style="background:linear-gradient(135deg,#F97316,#FB7185)"></div><b>3. Warm Friendly</b><br><small>Pinoy &amp; Approachable</small></button>
-<button class="theme-opt" data-theme="glass"><div class="theme-swatch" style="background:linear-gradient(135deg,#6366F1,#A855F7)"></div><b>4. Glass AI</b><br><small>Futuristic</small></button>
-</div>
-<p class="muted" style="margin-top:16px;font-size:12px">Theme saves automatically.</p>
-</aside>
+
 <div class="app">
   <header class="top">
     <button class="ib" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
@@ -289,8 +272,27 @@
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/merchant/app.js"></script>
-<link rel="stylesheet" href="/theme.css"><script>try{var t=localStorage.getItem("sb_theme")||"teal";document.documentElement.setAttribute("data-theme",t);document.body.style.background="";}catch(e){}</script></body>
+<link rel="stylesheet" href="/theme.css"><script>try{var t=localStorage.getItem("sb_theme")||"teal";document.documentElement.setAttribute("data-theme",t);document.body.style.background="";}catch(e){}</script><button class="sb-hamburger" aria-label="Menu">&#9776;</button>
+<div class="sb-overlay"></div>
+<aside class="sb-panel">
+<button class="close" aria-label="Close">&times;</button>
+<h2 style="margin:0">Service Buddy AI</h2><p class="muted" style="margin:4px 0 16px">Find. Book. Grow.</p>
+<a class="nav-link" href="/">🏠 Home</a>
+<a class="nav-link" href="/merchant/">💼 Merchant</a>
+<a class="nav-link" href="/admin/">🛠️ Admin</a>
+<hr style="border-color:var(--border);margin:16px 0">
+<h3>🎨 Theme Settings</h3><p class="muted" style="margin:0 0 12px">Current: <b id="currentThemeLabel">teal</b></p>
+<div class="theme-grid">
+<button class="theme-opt" data-theme="teal"><div class="theme-swatch" style="background:linear-gradient(135deg,#0D9488,#14B8A6)"></div><b>1. Clean Teal</b><br><small>Trusted &amp; Minimal</small></button>
+<button class="theme-opt" data-theme="dark"><div class="theme-swatch" style="background:linear-gradient(135deg,#111827,#000)"></div><b>2. Dark Premium</b><br><small>Bold &amp; Modern</small></button>
+<button class="theme-opt" data-theme="warm"><div class="theme-swatch" style="background:linear-gradient(135deg,#F97316,#FB7185)"></div><b>3. Warm Friendly</b><br><small>Pinoy &amp; Approachable</small></button>
+<button class="theme-opt" data-theme="glass"><div class="theme-swatch" style="background:linear-gradient(135deg,#6366F1,#A855F7)"></div><b>4. Glass AI</b><br><small>Futuristic</small></button>
+</div>
+<p class="muted" style="margin-top:16px;font-size:12px">Theme saves automatically.</p>
+</aside>
+</body>
 </html>
+
 
 
 
