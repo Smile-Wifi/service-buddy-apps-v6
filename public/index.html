@@ -24,14 +24,26 @@
 </header>
 <main>
   <section data-tab="home">
-    <div class="hero">
-      <h2>Find trusted local pros</h2>
-      <p>Book carpenters, plumbers, cleaners and more across the Philippines.</p>
+
+    <!-- VIDEO AD HERO -->
+    <div class="ad-banner">
+      <video id="adVideo" autoplay muted loop playsinline preload="metadata"
+             poster="/ads/ad1-poster.jpg">
+        <source src="/ads/ad1.mp4" type="video/mp4">
+      </video>
+      <span class="ad-badge">Ad</span>
+      <a class="ad-link" id="adLink" href="https://example.com" target="_blank"
+         rel="noopener sponsored" aria-label="Learn more about this ad"></a>
+    </div>
+
+    <!-- SEARCH (moved out of the old blue hero) -->
+    <div class="hero-search">
       <form id="hsearch" class="sbar">
         <input id="hq" placeholder="What service do you need?" aria-label="What service do you need?">
         <button class="btn">Search</button>
       </form>
     </div>
+
     <h3 class="sec">Categories</h3>
     <div class="category-wrap">
       <button class="category-arrow prev" type="button" onclick="scrollCategories(-1)" aria-label="Previous categories">&#8249;</button>
@@ -116,6 +128,29 @@
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/customer.js"></script>
+
+<!-- Video ad rotation: add more ads to this list. One ad = loops forever. -->
+<script>
+(function () {
+  var ADS = [
+    { src: "/ads/ad1.mp4", poster: "/ads/ad1-poster.jpg", href: "https://example.com" }
+    // , { src: "/ads/ad2.mp4", poster: "/ads/ad2-poster.jpg", href: "https://example.com/2" }
+  ];
+  var v = document.getElementById("adVideo");
+  var link = document.getElementById("adLink");
+  if (!v || ADS.length < 2) return;
+  var i = 0;
+  v.loop = false;
+  v.addEventListener("ended", function () {
+    i = (i + 1) % ADS.length;
+    v.poster = ADS[i].poster;
+    v.src = ADS[i].src;
+    link.href = ADS[i].href;
+    v.play().catch(function () {});
+  });
+})();
+</script>
+
 <link rel="stylesheet" href="/theme.css"><script>try{var t=localStorage.getItem("sb_theme")||"teal";document.documentElement.setAttribute("data-theme",t);document.body.style.background="";}catch(e){}</script><button class="sb-hamburger" aria-label="Menu">&#9776;</button>
 <div class="sb-overlay"></div>
 <aside class="sb-panel">
@@ -136,8 +171,3 @@
 </aside>
 </body>
 </html>
-
-
-
-
-
