@@ -10,3 +10,9 @@
     document.querySelectorAll('.theme-opt').forEach(function(b){ b.addEventListener('click',function(){ apply(b.dataset.theme); }); });
   });
 })();
+
+/* Hamburger panel */
+document.addEventListener("DOMContentLoaded",function(){
+  document.querySelectorAll(".sb-hamburger").forEach(function(b){ b.addEventListener("click",function(){ document.querySelector(".sb-panel").classList.add("open"); document.querySelector(".sb-overlay").classList.add("open"); }); });
+  document.querySelectorAll(".sb-overlay,.sb-panel .close").forEach(function(b){ b.addEventListener("click",function(){ document.querySelector(".sb-panel").classList.remove("open"); document.querySelector(".sb-overlay").classList.remove("open"); }); });
+});
