@@ -126,3 +126,40 @@
     panel.addEventListener("touchend", function (e) { if (x0 !== null && e.changedTouches[0].clientX - x0 > 70) setOpen(false); x0 = null; });
   });
 })();
+
+/* Tap sound: plays on any tap/touch/click anywhere on the screen.
+   Uses /sounds/tap.mp3 if you add one, otherwise a built-in soft "pop". Toggle lives in Profile. */
+(function () {
+  var KEY = "sb_sound", SRC = "/sounds/tap.mp3", ctx = null, buf = null, tried = false, last = 0;
+  function enabled() { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } }
+  function ensure() {
+    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); }
+    if (ctx.state === "suspended") ctx.resume();
+    if (!tried) {
+      tried = true;
+      fetch(SRC).then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); })
+        .then(function (ab) { return new Promise(function (ok, no) { ctx.decodeAudioData(ab, ok, no); }); })
+        .then(function (b) { buf = b; }).catch(function () {});
+    }
+    return true;
+  }
+  function pop() {
+    var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.09);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.14);
+  }
+  function play() {
+    var now = Date.now(); if (now - last < 60) return; last = now;
+    if (!enabled() || !ensure() || ctx.state !== "running") return;
+    if (buf) { var s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(); } else pop();
+  }
+  document.addEventListener("pointerdown", play, { capture: true, passive: true });
+  ["touchend", "click"].forEach(function (ev) { document.addEventListener(ev, function () { if (enabled()) ensure(); }, { capture: true, passive: true }); }); // iOS unlock
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.getElementById("soundToggle"); if (!b) return;
+    function paint() { var on = enabled(); b.textContent = "Tap sound: " + (on ? "On" : "Off"); b.setAttribute("aria-pressed", on); }
+    b.addEventListener("click", function () { try { localStorage.setItem(KEY, enabled() ? "off" : "on"); } catch (e) {} paint(); });
+    paint();
+  });
+})();
