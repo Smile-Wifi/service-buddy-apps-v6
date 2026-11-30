@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="/admin/styles.css">
-</head>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/theme-early.js"></script></head>
 <body>
 <section id="login" class="auth hide">
   <h1>Admin</h1>
@@ -55,7 +55,14 @@
       </div>
       <button id="logout" class="ghost" style="width:100%;margin-top:16px">Log out</button>
     </section>
-  </main>
+  <section class="card" id="themeSettings" style="margin:16px;padding:16px">
+<h3 style="margin:0 0 4px">🎨 Theme Settings</h3><p class="muted" style="margin:0 0 12px">Current: <b id="currentThemeLabel">teal</b> - pick a theme, it saves automatically.</p>
+<div class="theme-grid">
+<button class="theme-opt" data-theme="teal"><div class="theme-swatch" style="background:linear-gradient(135deg,#0D9488,#14B8A6)"></div><b>1. Clean Teal</b><br><small>Trusted &amp; Minimal</small></button>
+<button class="theme-opt" data-theme="dark"><div class="theme-swatch" style="background:linear-gradient(135deg,#111827,#000)"></div><b>2. Dark Premium</b><br><small>Bold &amp; Modern</small></button>
+<button class="theme-opt" data-theme="warm"><div class="theme-swatch" style="background:linear-gradient(135deg,#F97316,#FB7185)"></div><b>3. Warm Friendly</b><br><small>Pinoy &amp; Approachable</small></button>
+<button class="theme-opt" data-theme="glass"><div class="theme-swatch" style="background:linear-gradient(135deg,#6366F1,#A855F7)"></div><b>4. Glass AI</b><br><small>Futuristic</small></button>
+</div></section></main>
   <nav class="tabs">
     <button data-go="payments" aria-current="true">Payments</button>
     <button data-go="merchants">Merchants</button>
@@ -69,3 +76,5 @@
 <script src="/admin/admin.js"></script>
 </body>
 </html>
+
+
