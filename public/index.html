@@ -1,43 +1,38 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f26a1b">
+<meta name="theme-color" content="#f26d1d">
 <meta name="color-scheme" content="light">
 <title>Service Buddy AI – Find. Book. Grow.</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/customer.css">
-<script src="/theme.js" defer></script><script src="/theme-early.js"></script></head>
+</head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#0f1a4f"/><stop offset="1" stop-color="#f26d1d"/></linearGradient></defs></svg>
 
 <header class="top">
-  <div>
-    <h1>Service Buddy AI</h1>
-    <p>Philippines • Find. Book. Grow.</p>
-  </div>
-  <button id="install" class="btn hide">Install app</button>
+  <div class="user"><span class="av" id="hAv" aria-hidden="true">G</span><span id="hName">Guest</span></div>
+  <a class="logo" href="/" aria-label="Service Buddy AI"><img src="/logo.png" alt="Service Buddy AI" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Service Buddy AI'}))"></a>
+  <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 </header>
+
 <main>
   <section data-tab="home">
-
-    <!-- VIDEO AD HERO -->
-    <div class="ad-banner">
-      <video id="adVideo" autoplay muted loop playsinline preload="metadata"
-             poster="/ads/ad1-poster.jpg">
-        <source src="/ads/ad1.mp4" type="video/mp4">
-      </video>
-      <span class="ad-badge">Ad</span>
-      <a class="ad-link" id="adLink" href="https://example.com" target="_blank"
-         rel="noopener sponsored" aria-label="Learn more about this ad"></a>
-    </div>
-
-    <!-- SEARCH (moved out of the old blue hero) -->
-    <div class="hero-search">
+    <div class="hero">
+      <div class="ad-banner">
+        <video id="adVideo" autoplay muted loop playsinline preload="metadata" poster="/ads/ad1-poster.jpg">
+          <source src="/ads/ad1.mp4" type="video/mp4">
+        </video>
+        <span class="ad-badge">Ad</span>
+        <a class="ad-link" id="adLink" href="https://example.com" target="_blank" rel="noopener sponsored" aria-label="Learn more about this ad"></a>
+      </div>
       <form id="hsearch" class="sbar">
         <input id="hq" placeholder="What service do you need?" aria-label="What service do you need?">
         <button class="btn">Search</button>
@@ -51,6 +46,9 @@
       <button class="category-arrow next" type="button" onclick="scrollCategories(1)" aria-label="Next categories">&#8250;</button>
     </div>
     <div class="category-dots" id="catDots"></div>
+
+    <div class="sec sec-row"><h3><span class="hic" data-i="clock"></span>Recent Bookings</h3><a href="#" data-go="bookings">See all →</a></div>
+    <div id="recent"></div>
   </section>
 
   <section data-tab="find" class="hide">
@@ -68,6 +66,21 @@
     <button id="logout" class="btn ghost hide" style="width:100%;margin-top:12px">Log out</button>
   </section>
 
+  <section data-tab="inbox" class="hide">
+    <h3 class="sec">Inbox</h3>
+    <div class="empty">No messages yet.<br>Messages from providers will show up here.</div>
+  </section>
+
+  <section data-tab="profile" class="hide">
+    <h3 class="sec">Profile</h3>
+    <div class="card prof">
+      <span class="av lg" id="pAv" aria-hidden="true">G</span>
+      <div><b id="pName">Guest</b><div class="mute" id="pMail">Log in to manage your bookings</div></div>
+    </div>
+    <div class="btns"><button class="btn" id="pAuth">Log in / Sign up</button><button id="install" class="btn ghost hide">Install app</button></div>
+    <a class="btn ghost" style="width:100%;margin-top:12px" href="/merchant/">Join as a merchant</a>
+  </section>
+
   <section data-tab="join" class="hide">
     <h3 class="sec">Offer your services</h3>
     <div class="card">
@@ -78,11 +91,34 @@
 </main>
 
 <nav class="tabs" aria-label="Main">
-  <button data-go="home" aria-current="true">🏠 Home</button>
-  <button data-go="find">🔍 Find</button>
-  <button data-go="bookings">📅 My bookings</button>
-  <button data-go="join">👤 Join</button>
+  <button data-go="home" aria-current="true"><span class="ni" data-i="home"></span>Home</button>
+  <button data-go="bookings"><span class="ni" data-i="cal"></span>Bookings</button>
+  <button data-go="find"><span class="ni" data-i="wrench"></span>Services</button>
+  <button data-go="inbox"><span class="ni" data-i="chat"></span>Inbox</button>
+  <button data-go="profile"><span class="ni" data-i="user"></span>Profile</button>
 </nav>
+
+<div class="drawer-root" id="drawer" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-label="Main menu">
+    <div class="p-head">
+      <span class="av lg" id="dAv" aria-hidden="true">G</span>
+      <div><b id="dName">Guest</b><small id="dSub">Welcome to Service Buddy AI</small></div>
+      <button class="p-close" id="closeBtn" aria-label="Close menu"><span data-i="close"></span></button>
+    </div>
+    <ul class="p-list">
+      <li><a href="#" data-go="home"><span class="pi" data-i="home"></span>Home</a></li>
+      <li><a href="#" data-go="bookings"><span class="pi" data-i="cal"></span>My Bookings</a></li>
+      <li><a href="#" data-go="find"><span class="pi" data-i="wrench"></span>All Services</a></li>
+      <li><a href="#" data-go="inbox"><span class="pi" data-i="chat"></span>Inbox</a></li>
+      <li><a href="#" data-go="profile"><span class="pi" data-i="user"></span>Profile</a></li>
+      <li class="p-sep" role="separator"></li>
+      <li><a href="/merchant/"><span class="pi" data-i="star"></span>Become a Provider</a></li>
+      <li><a href="/merchant/"><span class="pi" data-i="settings"></span>Merchant App</a></li>
+    </ul>
+    <div class="p-foot"><a href="#" id="drawerLogin"><span class="pi" data-i="user"></span><span id="drawerLoginTxt">Log in / Sign up</span></a></div>
+  </aside>
+</div>
 
 <dialog id="book">
   <form id="bform" method="dialog" class="sheet">
@@ -127,6 +163,7 @@
 
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/ui.js"></script>
 <script src="/customer.js"></script>
 
 <!-- Video ad rotation: add more ads to this list. One ad = loops forever. -->
@@ -150,24 +187,5 @@
   });
 })();
 </script>
-
-<link rel="stylesheet" href="/theme.css"><script>try{var t=localStorage.getItem("sb_theme")||"teal";document.documentElement.setAttribute("data-theme",t);document.body.style.background="";}catch(e){}</script><button class="sb-hamburger" aria-label="Menu">&#9776;</button>
-<div class="sb-overlay"></div>
-<aside class="sb-panel">
-<button class="close" aria-label="Close">&times;</button>
-<h2 style="margin:0">Service Buddy AI</h2><p class="muted" style="margin:4px 0 16px">Find. Book. Grow.</p>
-<a class="nav-link" href="/">🏠 Home</a>
-<a class="nav-link" href="/merchant/">💼 Merchant</a>
-<a class="nav-link" href="/admin/">🛠️ Admin</a>
-<hr style="border-color:var(--border);margin:16px 0">
-<h3>🎨 Theme Settings</h3><p class="muted" style="margin:0 0 12px">Current: <b id="currentThemeLabel">teal</b></p>
-<div class="theme-grid">
-<button class="theme-opt" data-theme="teal"><div class="theme-swatch" style="background:linear-gradient(135deg,#0D9488,#14B8A6)"></div><b>1. Clean Teal</b><br><small>Trusted &amp; Minimal</small></button>
-<button class="theme-opt" data-theme="dark"><div class="theme-swatch" style="background:linear-gradient(135deg,#111827,#000)"></div><b>2. Dark Premium</b><br><small>Bold &amp; Modern</small></button>
-<button class="theme-opt" data-theme="warm"><div class="theme-swatch" style="background:linear-gradient(135deg,#F97316,#FB7185)"></div><b>3. Warm Friendly</b><br><small>Pinoy &amp; Approachable</small></button>
-<button class="theme-opt" data-theme="glass"><div class="theme-swatch" style="background:linear-gradient(135deg,#6366F1,#A855F7)"></div><b>4. Glass AI</b><br><small>Futuristic</small></button>
-</div>
-<p class="muted" style="margin-top:16px;font-size:12px">Theme saves automatically.</p>
-</aside>
 </body>
 </html>

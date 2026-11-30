@@ -18,7 +18,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.datas
 async function loadCats() {
   const { data } = await db.from("categories").select("*").order("sort");
   cats = data || [];
-  $("cats").innerHTML = cats.length ? cats.map(c => `<button class="tile" style="background:${esc(c.color)}" data-cat="${c.id}"><i aria-hidden="true">${esc(c.icon)}</i>${esc(c.name)}</button>`).join("")
+  $("cats").innerHTML = cats.length ? cats.map((c, i) => `<button class="tile c${i % 4}" data-cat="${c.id}"><span class="ico" aria-hidden="true">${window.sbIcon(c.name, c.icon)}</span>${esc(c.name)}</button>`).join("")
     : '<div class="empty" style="grid-column:1/-1">No categories yet.</div>';
   document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { catFilter = b.dataset.cat; $("q").value = ""; go("find"); search(); });
 }
@@ -134,3 +134,42 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(updateCatDots, 1000);
   }
 });
+
+
+/* ---- v4 UI: identity (avatar/name), Recent Bookings, Profile tab ---- */
+const initials = n => String(n || "G").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "G";
+function renderIdentity() {
+  const name = user ? (user.user_metadata?.full_name || user.email.split("@")[0]) : "Guest";
+  const pic = user?.user_metadata?.avatar_url;
+  window.sbUser = user;
+  ["hAv", "pAv", "dAv"].forEach(id => { const el = $(id); el.style.backgroundImage = pic ? `url("${pic.replace(/"/g, "")}")` : ""; el.textContent = pic ? "" : initials(name); });
+  $("hName").textContent = name; $("dName").textContent = name; $("pName").textContent = name;
+  $("dSub").textContent = user ? user.email : "Welcome to Service Buddy AI";
+  $("pMail").textContent = user ? user.email : "Log in to manage your bookings";
+  $("pAuth").textContent = user ? "Log out" : "Log in / Sign up";
+  $("drawerLoginTxt").textContent = user ? "Log out" : "Log in / Sign up";
+}
+$("pAuth").onclick = () => user ? db.auth.signOut() : $("auth").showModal();
+
+async function loadRecent() {
+  const box = $("recent");
+  if (!user) return box.innerHTML = '<div class="card"><div class="empty" style="padding:8px">Log in to see your recent bookings.<br><br><button class="btn sm" id="rli">Log in</button></div></div>', $("rli").onclick = () => $("auth").showModal();
+  const { data } = await db.from("bookings").select("*").eq("customer_id", user.id).order("created_at", { ascending: false }).limit(1);
+  if (!data || !data.length) return box.innerHTML = '<div class="card"><div class="empty" style="padding:8px">No bookings yet.<br><br><button class="btn sm" data-go="find">Find a pro</button></div></div>', box.querySelector("[data-go]").onclick = () => go("find");
+  const b = data[0];
+  const { data: info } = await db.from("provider_listings").select("service_name,business_name,service_area").eq("service_id", b.service_id).limit(1);
+  const i = (info && info[0]) || {};
+  const when = b.scheduled_at ? new Date(b.scheduled_at).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" }) : "";
+  box.innerHTML = `<article class="book"><div class="row"><span class="av sq" aria-hidden="true">${esc(initials(i.business_name || "S"))}</span>
+    <div class="info"><b>${esc(i.service_name || "Service no longer listed")}</b><small>${esc(i.business_name || "")}${i.service_area ? " • " + esc(i.service_area) : ""}</small></div>
+    <div class="status"><span class="pill ${esc(b.status)}">${esc(label[b.status] || b.status)}</span><small>${esc(when)}</small></div></div>
+    <div class="btns"><button class="btn-ok" id="rDetails">View details</button>${b.status === "pending" ? '<button class="btn-no" id="rCancel">Cancel</button>' : '<button class="btn-no" id="rAgain">Book again</button>'}</div></article>`;
+  $("rDetails").onclick = () => go("bookings");
+  if ($("rCancel")) $("rCancel").onclick = async () => { await db.from("bookings").update({ status: "cancelled" }).eq("id", b.id); loadRecent(); };
+  if ($("rAgain")) $("rAgain").onclick = () => go("find");
+}
+const _go = go;
+go = tab => { _go(tab); if (tab === "home") loadRecent(); };
+db.auth.onAuthStateChange((_e, session) => { user = session?.user || null; renderIdentity(); loadRecent(); });
+db.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderIdentity(); loadRecent(); });
+renderIdentity();
